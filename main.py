@@ -23,13 +23,17 @@ def load_user(user_id: str) -> Optional[User]:
     return user
 
 
-
 @app.route("/")
 def index() -> str:
     """
     Отображает главную страницу приложения.
     """
-    return render_template("index.html", name="Главная")
+
+    context = {
+        "title": "Главная"
+    }
+
+    return render_template("index.html", **context)
 
 
 @app.route("/register", methods=["GET", "POST"])
@@ -47,13 +51,15 @@ def register() -> str:
 
         if is_valid:
             create_user(login=login, password=password)
+            login_user(get_user(login))
             flash(message="Успешная регистрация", category="success-toast")
+
             return redirect("/")
         else:
             flash("Поля заполненны не верно")
             return redirect("/register")
     else:
-        return render_template("register.html")
+        return render_template("register.html", )
 
 
 @app.route("/services", methods=["GET"])
