@@ -67,11 +67,20 @@ def services() -> str:
     """
     Возвращает страницу со списком продуктов.
     """
-    return render_template("services.html")
+
+    products = {
+        1: {"title": "Услуга 1", "description": "Описание 1"},
+        2: {"title": "Услуга 2", "description": "Описание 2"},
+        3: {"title": "Услуга 3", "description": "Описание 3"},
+    }
+
+    context = {
+        "products": products
+    }
+    return render_template("services.html", **context)
 
 @app.route("/product", methods=["GET"])
 def product() -> str:
-
 
     return render_template("product.html")
 
