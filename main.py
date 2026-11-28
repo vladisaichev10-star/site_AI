@@ -157,3 +157,5 @@ def error_500(error: Exception) -> tuple[str, int]:
 if __name__ == "__main__":
     create_tables()
     app.run()
+
+

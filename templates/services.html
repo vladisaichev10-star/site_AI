@@ -56,10 +56,24 @@
         <div class="price">от 3 000 ₽/час</div>
         <a href="product.html?service=consulting" class="btn service-btn">Смотреть пакеты →</a>
       </div>
+
+      {% for product in products.items() %}
+        <p> {{ product }} </p>
+      {% endfor %}
+
+
+
     </div>
 
-    {% for product in product.items() %}
-    <p> {{ product }} </p>
+    {% for id, product in products.items() %}
+      <div class="card service-card">
+<!--          <div class="thumb">💡</div>-->
+          <span class="tag">Аудит · Менторство</span>
+          <h3> {{ product.title }}</h3>
+          <p> </p>
+<!--          <div class="price">от 3 000 ₽/час</div>-->
+          <a href="product.html?service=consulting" class="btn service-btn">Смотреть пакеты →</a>
+      </div>
     {% endfor %}
 
     <!-- Сравнительная таблица -->
