@@ -88,7 +88,20 @@ def services() -> str:
 @app.route("/product", methods=["GET"])
 def product() -> str:
 
-    return render_template("product.html")
+    product_id = request.args.get("id", type=int)
+
+    product = products.get(product_id)
+    prod_title = product.get("title")
+    prod_description = product.get("description")
+
+    context = {
+        "title": prod_title,
+        "description": prod_description
+    }
+
+    return render_template("product.html", **context)
+
+
 
 
 @app.route("/info", methods=["GET"])
