@@ -23,7 +23,7 @@
             <h3> {{ product.title }}</h3>
             <p> {{ product.description }}</p>
   <!--          <div class="price">от 3 000 ₽/час</div>-->
-            <a href="product.html?service=consulting" class="btn service-btn">Смотреть пакеты →</a>
+            <a href="{{url_for('product', id=id) }}" class="btn service-btn">Смотреть пакеты →</a>
         </div>
       {% endfor %}
 

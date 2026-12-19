@@ -14,6 +14,12 @@ from database.models import User
 from validation import valid
 
 
+products = {
+        1: {"title": "Услуга 1", "description": "Описание 1"},
+        2: {"title": "Услуга 2", "description": "Описание 2"},
+        3: {"title": "Услуга 3", "description": "Описание 3"},
+}
+
 @login_manager.user_loader
 def load_user(user_id: str) -> Optional[User]:
     """
@@ -68,11 +74,11 @@ def services() -> str:
     Возвращает страницу со списком продуктов.
     """
 
-    products = {
-        1: {"title": "Услуга 1", "description": "Описание 1"},
-        2: {"title": "Услуга 2", "description": "Описание 2"},
-        3: {"title": "Услуга 3", "description": "Описание 3"},
-    }
+    # products = {
+    #     1: {"title": "Услуга 1", "description": "Описание 1"},
+    #     2: {"title": "Услуга 2", "description": "Описание 2"},
+    #     3: {"title": "Услуга 3", "description": "Описание 3"},
+    # }
 
     context = {
         "products": products
