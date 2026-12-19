@@ -14,67 +14,22 @@
       Не нашли подходящее? <a href="contacts.html" style="color:var(--accent)">Напишите мне</a>.
     </p>
 
-    <p>{{products}}</p>
-
     <div class="grid">
-      <!-- 1 -->
-      <div class="card service-card">
-        <div class="thumb"></div>
-        <span class="tag">Unity · Godot</span>
-        <h3>Разработка игр</h3>
-        <p>Прототипы, MVP и полные игры под ключ — от механики до релиза в Steam и мобильных сторах.</p>
-        <div class="price">от 50 000 ₽</div>
-        <a href="product.html?service=games" class="btn service-btn">Смотреть пакеты →</a>
-      </div>
 
-      <!-- 2 -->
-      <div class="card service-card">
-        <div class="thumb"></div>
-        <span class="tag">Next.js · React</span>
-        <h3>Разработка сайтов</h3>
-        <p>Лендинги, интернет-магазины, веб-приложения. Адаптив, SEO, быстрый старт.</p>
-        <div class="price">от 30 000 ₽</div>
-        <a href="product.html?service=websites" class="btn service-btn">Смотреть пакеты →</a>
-      </div>
-
-      <!-- 3 -->
-      <div class="card service-card">
-        <div class="thumb"></div>
-        <span class="tag">Python · Aiogram</span>
-        <h3>Разработка ботов</h3>
-        <p>Telegram, Discord, WhatsApp — с оплатой, админкой и уведомлениями.</p>
-        <div class="price">от 15 000 ₽</div>
-        <a href="product.html?service=bots" class="btn service-btn">Смотреть пакеты →</a>
-      </div>
-
-      <!-- 4 -->
-      <div class="card service-card">
-        <div class="thumb">💡</div>
-        <span class="tag">Аудит · Менторство</span>
-        <h3>Консультирование</h3>
-        <p>Аудит кода, архитектура, выбор стека, менторство и разбор задач.</p>
-        <div class="price">от 3 000 ₽/час</div>
-        <a href="product.html?service=consulting" class="btn service-btn">Смотреть пакеты →</a>
-      </div>
-
-      {% for product in products.items() %}
-        <p> {{ product }} </p>
+      {% for id, product in products.items() %}
+        <div class="card service-card">
+  <!--          <div class="thumb">💡</div>-->
+            <span class="tag">Аудит · Менторство</span>
+            <h3> {{ product.title }}</h3>
+            <p> {{ product.description }}</p>
+  <!--          <div class="price">от 3 000 ₽/час</div>-->
+            <a href="product.html?service=consulting" class="btn service-btn">Смотреть пакеты →</a>
+        </div>
       {% endfor %}
-
-
 
     </div>
 
-    {% for id, product in products.items() %}
-      <div class="card service-card">
-<!--          <div class="thumb">💡</div>-->
-          <span class="tag">Аудит · Менторство</span>
-          <h3> {{ product.title }}</h3>
-          <p> </p>
-<!--          <div class="price">от 3 000 ₽/час</div>-->
-          <a href="product.html?service=consulting" class="btn service-btn">Смотреть пакеты →</a>
-      </div>
-    {% endfor %}
+
 
     <!-- Сравнительная таблица -->
     <section style="margin-top:64px">
