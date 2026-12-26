@@ -35,6 +35,8 @@ def create_product(title, description, price, picture):
     return product
 
 
+
+
 def get_all_products() :
     products = Product.select()
 
@@ -59,3 +61,5 @@ if __name__ == '__main__':
     for prod in products:
         print(prod.title)
         print(prod.price)
+
+        # python -m database.crud

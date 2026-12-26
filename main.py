@@ -9,7 +9,7 @@ from database import create_tables, create_user
 
 from flask import render_template, request, flash, redirect
 from config import app, login_manager
-from database.crud import get_user
+from database.crud import get_user, get_all_products
 from database.models import User
 from validation import valid
 
@@ -74,6 +74,9 @@ def services() -> str:
     Возвращает страницу со списком продуктов.
     """
 
+    proc = get_all_products()
+    print(proc)
+
     # products = {
     #     1: {"title": "Услуга 1", "description": "Описание 1"},
     #     2: {"title": "Услуга 2", "description": "Описание 2"},
@@ -87,6 +90,7 @@ def services() -> str:
 
 @app.route("/product", methods=["GET"])
 def product() -> str:
+
 
     product_id = request.args.get("id", type=int)
 
