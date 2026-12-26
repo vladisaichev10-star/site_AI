@@ -1,5 +1,5 @@
 from .config import db
-from .models import User
+from .models import User, Product
 
 
 
@@ -28,3 +28,13 @@ def get_user(login: str):
     print(user)
     return user
 
+
+def create_product(title, description, price, picture):
+    product = Product.create(title=title, description=description, price=price, picture=picture)
+
+    return product
+
+def get_all_products():
+    products = Product.select()
+
+    return products
