@@ -9,7 +9,7 @@
 from datetime import datetime
 
 from flask_login import UserMixin
-from peewee import CharField, DateTimeField, Model
+from peewee import CharField, DateTimeField, Model, TextField, DecimalField
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from .config import db
@@ -52,3 +52,9 @@ class User(UserMixin, BaseModel):
         """
         return check_password_hash(self.password_hash, password)
 
+
+class Product(BaseModel):
+    title = CharField(index=True, null=False)
+    description = TextField(null=False, default="")
+    price = DecimalField(max_digits=100, decimal_places=2)
+    picture = CharField(max_length=500, null=True)

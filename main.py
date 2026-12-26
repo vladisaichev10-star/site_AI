@@ -15,7 +15,7 @@ from validation import valid
 
 
 products = {
-        1: {"title": "Услуга 1", "description": "Описание 1"},
+        1: {"title": "Услуга 1", "description": "Описание 1", "цена": "цена 1"},
         2: {"title": "Услуга 2", "description": "Описание 2"},
         3: {"title": "Услуга 3", "description": "Описание 3"},
 }
