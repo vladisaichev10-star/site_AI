@@ -94,6 +94,9 @@ def product() -> str:
     prod_title = product.get("title")
     prod_description = product.get("description")
 
+    print(prod_title)
+
+
     context = {
         "title": prod_title,
         "description": prod_description
